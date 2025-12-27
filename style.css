@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+html {
+    font-family: system-ui;
+}
+
+:root {
+    --bg-color: #000;
+    --txt-color: #fff;
+    --bg-button: #e63946;
+    --bg-task-color: rgba(56, 51, 51, 0.788);
+    --bg-delete-button: rgb(230, 18, 28);
+
+    --nav-padding: 15px 30px;
+    --section-padding: 15px 30px;
+
+    --padding-s: 5px;
+    --padding-m: 10px;
+    --padding-l: 15px;
+    --padding-xxl: 25px;
+
+    --border-radius-s: 5px;
+    --border-radius-m: 10px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--txt-color);
+}
+
+main {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    padding: var(--nav-padding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-color);
+}
+
+nav button {
+    background-color: var(--bg-button);
+    border: none;
+    color: var(--txt-color);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-radius-m);
+}
+
+section.board {
+    padding: var(--section-padding);
+    display: flex;
+    flex-grow: 1;
+    gap: var(--padding-xxl);
+}
+
+/* Columns */
+.task-column {
+    width: 100%;
+    flex: 1;
+    border: 1px solid var(--txt-color);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-xxl);
+    transition: all 0.3s ease;
+}
+
+.task-column.hover-over {
+    border: 2px dashed var(--txt-color);
+    transform: scale(1.05);
+}
+
+/* Column Header */
+.task-column .heading {
+    background-color: var(--bg-button);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Task Card */
+.task {
+    background-color: var(--bg-task-color);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+    cursor: grab;
+    margin: 0 var(--padding-m);
+}
+
+.task button {
+    align-self: flex-end;
+    background-color: var(--bg-delete-button);
+    color: var(--txt-color);
+    border: none;
+    padding: var(--padding-s) var(--padding-m);
+    cursor: pointer;
+    border-radius: var(--border-radius-s);
+}
+
+.modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid white;
+}
+
+.modal .bg{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(27, 27, 25, 0.726);
+    backdrop-filter: blur(5px);
+    
+}
+
+.modal .center{
+    background-color: var(--bg-color);
+    padding: var(--padding-xxl);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    z-index: 10;
+}
+
+.modal .center input,
+.modal .center textarea,.modal .center select{
+    background-color: var(--bg-task-color);
+    padding: var(--padding-m);
+    border: none;
+    outline: none;
+    color: var(--txt-color);
+    border-radius: var(--border-radius-s);}
+
+.modal .center button{
+    background-color: var(--bg-button-color);
+    outline: none;
+    color:var(--txt-color);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-radius-m);
+    width: fit-content;
+    align-self: center;
+
+}   
+ 
+.modal.active{
+    display: flex;
+}
+
+
+
+
+
+
